@@ -1,4 +1,4 @@
-const BACKEND_URL = 'BACKEND_URL_PLACEHOLDER';
+const BACKEND_URL = 'https://snapgallery-jkz1.onrender.com';
 
 if (localStorage.getItem('token')) {
   window.location.href = '/feed.html';

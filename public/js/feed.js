@@ -1,4 +1,4 @@
-const BACKEND_URL = 'BACKEND_URL_PLACEHOLDER';
+const BACKEND_URL = 'https://snapgallery-jkz1.onrender.com';
 const token = localStorage.getItem('token');
 const currentUserId = localStorage.getItem('userId');
 
