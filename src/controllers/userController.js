@@ -46,7 +46,13 @@ export const getUser = async (req, res) => {
       return res.status(404).json({ message: 'User not found' });
     }
 
-    res.json(user);
+    // Hide email if the requester is not the profile owner
+    const userObj = user.toObject();
+    if (req.user._id.toString() !== req.params.id) {
+      delete userObj.email;
+    }
+
+    res.json(userObj);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

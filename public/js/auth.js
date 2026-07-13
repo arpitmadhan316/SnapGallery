@@ -101,3 +101,38 @@ registerForm.addEventListener('submit', async (e) => {
     btn.textContent = 'Create Account';
   }
 });
+
+// Demo login
+document.getElementById('demoLoginBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('demoLoginBtn');
+  btn.disabled = true;
+  btn.textContent = 'Logging in...';
+
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: 'demo@snapgallery.com',
+        password: 'demoPassword123'
+      })
+    });
+
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message);
+
+    localStorage.setItem('token', data.token);
+    localStorage.setItem('userId', data.user._id);
+    localStorage.setItem('username', data.user.username);
+    window.location.href = '/feed.html';
+  } catch (err) {
+    showError(err.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+      Login as Demo User
+    `;
+  }
+});
+

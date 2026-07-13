@@ -18,7 +18,8 @@ export const register = async (req, res) => {
       return res.status(400).json({ message: 'User already exists' });
     }
 
-    const user = await User.create({ username, email, password });
+    const dynamicProfilePic = `https://ui-avatars.com/api/?background=random&size=200&name=${encodeURIComponent(username)}`;
+    const user = await User.create({ username, email, password, profilePic: dynamicProfilePic });
     const token = generateToken(user._id);
 
     res.status(201).json({ token, user });

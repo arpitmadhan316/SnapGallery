@@ -47,7 +47,13 @@ async function loadProfile() {
 
     document.getElementById('profileAvatar').src = user.profilePic;
     document.getElementById('profileUsername').textContent = user.username;
-    document.getElementById('profileEmail').textContent = user.email;
+    const emailEl = document.getElementById('profileEmail');
+    if (user.email) {
+      emailEl.textContent = user.email;
+      emailEl.style.display = '';
+    } else {
+      emailEl.style.display = 'none';
+    }
     document.getElementById('postsCount').textContent = posts.length;
     document.getElementById('followersCount').textContent = user.followers.length;
     document.getElementById('followingCount').textContent = user.following.length;
